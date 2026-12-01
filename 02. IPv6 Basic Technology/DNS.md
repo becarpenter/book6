@@ -26,8 +26,8 @@ should no longer be used. They are replaced by `getaddrinfo()` and
 `getaddrinfo()` provides the programmer with a list of both IPv6 and
 IPv4 addresses, and it is the programmer's job to decide which one to
 use. The order in which addresses are presented to the programmer is
-determined by a local configuration table on the host, in a way
-described by [RFC 6724](https://www.rfc-editor.org/info/rfc6724).
+determined by a local configuration table on the host
+{{RFC6724}}{{RFC10076}}.
 Unfortunately the standard DHCPv6 mechanism for remote configuration of
 this table \[[RFC7078](https://www.rfc-editor.org/info/rfc7078)\] is not
 widely used. Operators need to be aware of this complexity when
