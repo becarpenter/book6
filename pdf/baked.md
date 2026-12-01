@@ -28,7 +28,7 @@ Released under the Creative Commons Attribution 4.0 license, known as CC BY 4.0.
 
 
 
-Version captured at 2026-12-01 17:00:35 UTC+1300
+Version captured at 2026-12-01 17:28:26 UTC+1300
 
 backslashpagebreak
 # book6: A Collaborative IPv6 Book.
@@ -5608,9 +5608,9 @@ about old Informational or Experimental RFCs - they may be misleading as
 well as out of date. Also see
 [10. Obsolete Features in IPv6](#obsolete-features-in-ipv6).
 
-RFCbib6 run at 2026-12-01 16:47:03 UTC+1300 (520 RFCs found)
+RFCbib6 run at 2026-12-01 17:09:36 UTC+1300 (521 RFCs found)
 
-### Standards Track (283 RFCs)
+### Standards Track (284 RFCs)
 
 - [RFC 2080](https://www.rfc-editor.org/info/rfc2080): RIPng for IPv6
 - [RFC 2428](https://www.rfc-editor.org/info/rfc2428): FTP Extensions
@@ -6219,6 +6219,8 @@ RFCbib6 run at 2026-12-01 16:47:03 UTC+1300 (520 RFCs found)
   the Segment Routing over IPv6 (SRv6) Locator Using DHCPv6
 - [RFC 10075](https://www.rfc-editor.org/info/rfc10075): The SNAC Router
   Flag in ICMPv6 Router Advertisement Messages
+- [RFC 10076](https://www.rfc-editor.org/info/rfc10076): Prioritizing
+  Known-Local IPv6 ULAs Through Address Selection Policy
 - [RFC 10094](https://www.rfc-editor.org/info/rfc10094): Clarifying
   Segment Routing over IPv6 (SRv6) Segment Identifier (SID) List
   Processing
@@ -7070,7 +7072,7 @@ backslashpagebreak
 
 ![book6 logo](book6logo.png)
 
-Generated at 2026-12-01 16:59:16 UTC+1300
+Generated at 2026-12-01 17:24:09 UTC+1300
 
 This index was created automatically, so it's dumb. It is not case-sensitive. It has links to each section that mentions each keyword.
 If you think any keywords are missing, please raise an issue (use link on GitHub toolbar).
@@ -7765,7 +7767,7 @@ backslashpagebreak
 
 ![book6 logo](book6logo.png)
 
-Generated at 2026-12-01 16:59:16 UTC+1300
+Generated at 2026-12-01 17:24:09 UTC+1300
 
 This index was created automatically, so it's dumb. It has links to each section that mentions each citation.
 <!-- Link lines generated automatically; do not delete -->
@@ -7789,6 +7791,10 @@ This index was created automatically, so it's dumb. It has links to each section
 [BCP84 ¶](#multi-prefix-operation)
 
 [BCP91 ¶](#dns)
+
+[RFC10076 ¶](#how-an-application-programmer-sees-ipv6)
+[¶](#dns)
+[¶](#source-and-destination-address-selection)
 
 [RFC1190 ¶](#why-version-6)
 

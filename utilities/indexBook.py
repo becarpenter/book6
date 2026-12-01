@@ -15,10 +15,11 @@
 # Version: 2023-11-01 - enhance index boilerplate
 # Version: 2024-04-28 - handle directory on command line
 # Version: 2025-02-01 - linting
+# Version: 2026-12-01 - shameful RFC10K bug :-(
 
 
 ########################################################
-# Copyright (C) 2022-2023 Brian E. Carpenter.
+# Copyright (C) 2022-2026 Brian E. Carpenter.
 # All rights reserved.
 #
 # Redistribution and use in source and binary forms, with
@@ -338,7 +339,7 @@ for path, subdirs, files in os.walk("."):
                         or w.startswith("bcp")
                         or w.startswith("std")
                     ):
-                        if len(w) < 8 and not w.isalpha():
+                        if len(w) <= 8 and not w.isalpha():
                             cite = "[" + w.upper() + "](" + url + ")\n"
                             if not cite in citex:
                                 citex.append(cite)

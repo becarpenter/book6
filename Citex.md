@@ -1,7 +1,7 @@
 # book6 Citation Index
 <img src="./book6logo.png" alt="book6 logo" width="200px" height="auto"/>
 
-Generated at 2026-12-01 16:59:16 UTC+1300
+Generated at 2026-12-01 17:24:09 UTC+1300
 
 This index was created automatically, so it's dumb. It has links to each section that mentions each citation.
 <!-- Link lines generated automatically; do not delete -->
@@ -25,6 +25,10 @@ This index was created automatically, so it's dumb. It has links to each section
 [BCP84 ●](./06.%20Management%20and%20Operations/Multi-prefix%20operation.md)
 
 [BCP91 ●](./02.%20IPv6%20Basic%20Technology/DNS.md)
+
+[RFC10076 ●](./01.%20Introduction%20and%20Foreword/How%20an%20application%20programmer%20sees%20IPv6.md)
+[●](./02.%20IPv6%20Basic%20Technology/DNS.md)
+[●](./02.%20IPv6%20Basic%20Technology/Source%20and%20Destination%20Address%20Selection.md)
 
 [RFC1190 ●](./01.%20Introduction%20and%20Foreword/Why%20version%206.md)
 

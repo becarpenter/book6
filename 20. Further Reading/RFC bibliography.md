@@ -8,9 +8,9 @@ about old Informational or Experimental RFCs - they may be misleading as
 well as out of date. Also see
 [10. Obsolete Features in IPv6](../10.%20Obsolete%20Features%20in%20IPv6/10.%20Obsolete%20Features%20in%20IPv6.md).
 
-RFCbib6 run at 2026-12-01 16:47:03 UTC+1300 (520 RFCs found)
+RFCbib6 run at 2026-12-01 17:09:36 UTC+1300 (521 RFCs found)
 
-### Standards Track (283 RFCs)
+### Standards Track (284 RFCs)
 
 - [RFC 2080](https://www.rfc-editor.org/info/rfc2080): RIPng for IPv6
 - [RFC 2428](https://www.rfc-editor.org/info/rfc2428): FTP Extensions
@@ -619,6 +619,8 @@ RFCbib6 run at 2026-12-01 16:47:03 UTC+1300 (520 RFCs found)
   the Segment Routing over IPv6 (SRv6) Locator Using DHCPv6
 - [RFC 10075](https://www.rfc-editor.org/info/rfc10075): The SNAC Router
   Flag in ICMPv6 Router Advertisement Messages
+- [RFC 10076](https://www.rfc-editor.org/info/rfc10076): Prioritizing
+  Known-Local IPv6 ULAs Through Address Selection Policy
 - [RFC 10094](https://www.rfc-editor.org/info/rfc10094): Clarifying
   Segment Routing over IPv6 (SRv6) Segment Identifier (SID) List
   Processing
