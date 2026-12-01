@@ -1,10 +1,16 @@
 # book6 Citation Index
 <img src="./book6logo.png" alt="book6 logo" width="200px" height="auto"/>
 
-Generated at 2026-12-01 17:24:09 UTC+1300
+Generated at 2026-12-02 09:59:15 UTC+1300
 
 This index was created automatically, so it's dumb. It has links to each section that mentions each citation.
 <!-- Link lines generated automatically; do not delete -->
+[BCP38 ●](./04.%20Security/Filtering.md)
+
+[BCP84 ●](./06.%20Management%20and%20Operations/Multi-prefix%20operation.md)
+
+[BCP91 ●](./02.%20IPv6%20Basic%20Technology/DNS.md)
+
 [BCP157 ●](./02.%20IPv6%20Basic%20Technology/Addresses.md)
 
 [BCP177 ●](./03.%20Coexistence%20with%20Legacy%20IPv4/03.%20Coexistence%20with%20Legacy%20IPv4.md)
@@ -20,15 +26,12 @@ This index was created automatically, so it's dumb. It has links to each section
 
 [BCP230 ●](./02.%20IPv6%20Basic%20Technology/Extension%20headers%20and%20options.md)
 
-[BCP38 ●](./04.%20Security/Filtering.md)
+[RFC762 ●](./01.%20Introduction%20and%20Foreword/Why%20version%206.md)
 
-[BCP84 ●](./06.%20Management%20and%20Operations/Multi-prefix%20operation.md)
+[RFC768 ●](./02.%20IPv6%20Basic%20Technology/Transport%20protocols.md)
 
-[BCP91 ●](./02.%20IPv6%20Basic%20Technology/DNS.md)
-
-[RFC10076 ●](./01.%20Introduction%20and%20Foreword/How%20an%20application%20programmer%20sees%20IPv6.md)
-[●](./02.%20IPv6%20Basic%20Technology/DNS.md)
-[●](./02.%20IPv6%20Basic%20Technology/Source%20and%20Destination%20Address%20Selection.md)
+[RFC791 ●](./01.%20Introduction%20and%20Foreword/Why%20version%206.md)
+[●](./02.%20IPv6%20Basic%20Technology/Traffic%20class%20and%20flow%20label.md)
 
 [RFC1190 ●](./01.%20Introduction%20and%20Foreword/Why%20version%206.md)
 
@@ -382,12 +385,8 @@ This index was created automatically, so it's dumb. It has links to each section
 
 [RFC7610 ●](./04.%20Security/Layer%202%20considerations.md)
 
-[RFC762 ●](./01.%20Introduction%20and%20Foreword/Why%20version%206.md)
-
 [RFC7676 ●](./02.%20IPv6%20Basic%20Technology/Layer%202%20functions.md)
 [●](./03.%20Coexistence%20with%20Legacy%20IPv4/Tunnels.md)
-
-[RFC768 ●](./02.%20IPv6%20Basic%20Technology/Transport%20protocols.md)
 
 [RFC7690 ●](./02.%20IPv6%20Basic%20Technology/Extension%20headers%20and%20options.md)
 [●](./06.%20Management%20and%20Operations/Packet%20size%20and%20Jumbo%20Frames.md)
@@ -408,9 +407,6 @@ This index was created automatically, so it's dumb. It has links to each section
 [RFC7872 ●](./02.%20IPv6%20Basic%20Technology/Extension%20headers%20and%20options.md)
 
 [RFC7915 ●](./03.%20Coexistence%20with%20Legacy%20IPv4/Translation%20and%20IPv4%20as%20a%20service.md)
-
-[RFC791 ●](./01.%20Introduction%20and%20Foreword/Why%20version%206.md)
-[●](./02.%20IPv6%20Basic%20Technology/Traffic%20class%20and%20flow%20label.md)
 
 [RFC7943 ●](./06.%20Management%20and%20Operations/Security%20operation.md)
 
@@ -571,7 +567,9 @@ This index was created automatically, so it's dumb. It has links to each section
 [●](./05.%20Network%20Design/Address%20Planning.md)
 [●](./05.%20Network%20Design/Prefix%20per%20Host.md)
 
-[STD103 ●](./03.%20Coexistence%20with%20Legacy%20IPv4/Translation%20and%20IPv4%20as%20a%20service.md)
+[RFC10076 ●](./01.%20Introduction%20and%20Foreword/How%20an%20application%20programmer%20sees%20IPv6.md)
+[●](./02.%20IPv6%20Basic%20Technology/DNS.md)
+[●](./02.%20IPv6%20Basic%20Technology/Source%20and%20Destination%20Address%20Selection.md)
 
 [STD7 ●](./02.%20IPv6%20Basic%20Technology/Transport%20protocols.md)
 
@@ -580,6 +578,8 @@ This index was created automatically, so it's dumb. It has links to each section
 [●](./99.%20Chapter%20Template/Markdown%20Usage.md)
 
 [STD87 ●](./02.%20IPv6%20Basic%20Technology/Extension%20headers%20and%20options.md)
+
+[STD103 ●](./03.%20Coexistence%20with%20Legacy%20IPv4/Translation%20and%20IPv4%20as%20a%20service.md)
 
 
 ### [<ins>Back to main Contents</ins>](Contents.md)

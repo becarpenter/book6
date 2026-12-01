@@ -16,7 +16,7 @@
 # Version: 2024-04-28 - handle directory on command line
 # Version: 2025-02-01 - linting
 # Version: 2026-12-01 - shameful RFC10K bug :-(
-
+# Version: 2026-12-02 - sort RFC cites in numerical order
 
 ########################################################
 # Copyright (C) 2022-2026 Brian E. Carpenter.
@@ -231,9 +231,17 @@ def indexable(word):
     return None
 
 
-def packx(index):
+def packx(index, cite=False):
     """Sort and pack an index"""
-    index = sorted(index, key=str.casefold)
+    def rkey(s):
+        # sort RFCs in numerical order
+        s=s.split("[")[1].split("]")[0]    # split out RFC name & number
+        return(s[0:3]+s[3:].zfill(rfcnl))  # RFC number with leading zeros 
+    
+    if cite:
+        index = sorted(index, key=rkey)
+    else:
+        index = sorted(index, key=str.casefold)
     same = None
     for i in range(len(index)):
         head = index[i].split("]")[0]
@@ -255,6 +263,7 @@ blob = "●"
 
 printing = False  # True for extra diagnostic prints
 warnings = 0
+rfcnl = 5         # Maximum length of RFC number
 
 # Has the user supplied a directory on the command line?
 
@@ -339,7 +348,7 @@ for path, subdirs, files in os.walk("."):
                         or w.startswith("bcp")
                         or w.startswith("std")
                     ):
-                        if len(w) <= 8 and not w.isalpha():
+                        if len(w) <= rfcnl+3 and not w.isalpha():
                             cite = "[" + w.upper() + "](" + url + ")\n"
                             if not cite in citex:
                                 citex.append(cite)
@@ -384,7 +393,7 @@ index.insert(7, link_warn)
 index.append("\n### [<ins>Back to main Contents</ins>](Contents.md)")
 wf("Index.md", index)
 
-citex = packx(citex)
+citex = packx(citex, cite=True)
 
 citex.insert(0, "# book6 Citation Index\n")
 citex.insert(
