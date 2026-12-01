@@ -7,7 +7,7 @@ presence of multiple addresses in the same address family, there must be
 a process for selecting the source and destination address pair for
 general use. This address selection is described in
 [RFC 6724](https://www.rfc-editor.org/info/rfc6724) and
-[RFC 10076](https://www.rfc-editor.org/info/rfc10076)\]. More complex
+[RFC 10076](https://www.rfc-editor.org/info/rfc10076). More complex
 topics and scenarios can be found in the
 \[[6. Multi-prefix operation](../06.%20Management%20and%20Operations/Multi-prefix%20operation.md)\]
 section. Address selection is complicated by the flexibility that is
