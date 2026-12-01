@@ -20,8 +20,9 @@ as web browsers) may use a smarter approach known as "happy eyeballs"
 heuristic to detect which address gives the fastest response. However,
 operators need to understand the various address types in order to
 configure systems optimally, including the `getaddrinfo()` precedence
-table in every
-host {{RFC6724}}{{RFC10076}}.
+table in every host
+\[[RFC6724](https://www.rfc-editor.org/info/rfc6724),
+[RFC10076](https://www.rfc-editor.org/info/rfc10076)\].
 
 When developing IPv6 enabled applications, keep in mind that IPv6
 addresses are longer and look different than IPv4 addresses. This may

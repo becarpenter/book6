@@ -28,7 +28,7 @@ Released under the Creative Commons Attribution 4.0 license, known as CC BY 4.0.
 
 
 
-Version captured at 2026-05-14 10:22:08 UTC+1200
+Version captured at 2026-12-01 17:00:35 UTC+1300
 # Introduction and Foreword
 
 
@@ -119,8 +119,9 @@ as web browsers) may use a smarter approach known as "happy eyeballs"
 heuristic to detect which address gives the fastest response. However,
 operators need to understand the various address types in order to
 configure systems optimally, including the `getaddrinfo()` precedence
-table ([RFC 6724](https://www.rfc-editor.org/info/rfc6724)) in every
-host.
+table in every host
+\[[RFC6724](https://www.rfc-editor.org/info/rfc6724),
+[RFC10076](https://www.rfc-editor.org/info/rfc10076)\].
 
 When developing IPv6 enabled applications, keep in mind that IPv6
 addresses are longer and look different than IPv4 addresses. This may
@@ -253,16 +254,12 @@ Other direct and indirect contributors, either of text or very helpful
 comments (mainly via email), include:
 
 - Tim Chown
-
 - Gert Doering
-
 - David Farmer
-
 - John Klensin
-
 - Gábor Lencse
 - Jordi Palet Martinez
-
+- Hugo Slabbert
 - Jyrki Soini
 
 (with apologies to those forgotten)
@@ -668,22 +665,32 @@ and some [archived diagrams](https://web.archive.org/web/20000412004245/http://w
 \[[draft-terrell-logic-analy-bin-ip-spec-ipv7-ipv8](https://datatracker.ietf.org/doc/draft-terrell-logic-analy-bin-ip-spec-ipv7-ipv8/)\]
 (1999)
 
+\[[IPxl](https://bill.herrin.us/network/ipxl.html)\] (2007?)
+
 \[[draft-shyam-real-ip-framework](https://datatracker.ietf.org/doc/draft-shyam-real-ip-framework/)\]
 (2014)
 
 \[[draft-omar-ipv10](https://datatracker.ietf.org/doc/draft-omar-ipv10/)\]
 (2016)
 
+\[[draft-tang-ipv4plus](https://datatracker.ietf.org/doc/draft-tang-ipv4plus/)\]
+(2018)
+
 \[[draft-sambana-irtf-internet-protocol-sixteen](https://datatracker.ietf.org/doc/draft-sambana-irtf-internet-protocol-sixteen/)\]
 (2022)
 
+
+
 \[[draft-thain-ipv8](https://datatracker.ietf.org/doc/draft-thain-ipv8/)\]
-(2026)
+(2026) - [Delightful implementation news](https://goonhost.rocks/blog/implementing-ipv8-internet-draft)
 
 \[[draft-hause-asip](https://datatracker.ietf.org/doc/draft-hause-asip/)\]
 (2026)
 
 \[[draft-subbiah-ipv7](https://datatracker.ietf.org/doc/draft-subbiah-ipv7/)\]
+(2026)
+
+\[[draft-chang-ipplusplus](https://datatracker.ietf.org/doc/draft-chang-ipplusplus/)\]
 (2026)
 
 Here's an
@@ -923,7 +930,8 @@ https://[2001:db8:4006:80b::200e]:443
 
 ### Address registries
 
-The top-level address registries are maintained by IANA (the Internet
+In accordance with [RFC 1881](https://www.rfc-editor.org/info/rfc1881),
+the top-level address registries are maintained by IANA (the Internet
 Assigned Numbers Authority) in the
 [IPv6 Address Space registry](https://www.iana.org/assignments/ipv6-address-space/ipv6-address-space.xhtml)
 and several subsdidiary registries linked from that page.
@@ -1172,7 +1180,9 @@ typed in by hand.
 ### Some addresses are special
 
 Special-purpose IPv6 addresses and their registry are described in
-[RFC 6890](https://www.rfc-editor.org/info/rfc6890).
+[RFC 6890](https://www.rfc-editor.org/info/rfc6890). The rather
+boring issue of policy for special-purpose address allocation
+is covered by [RFC 9812](https://www.rfc-editor.org/info/rfc9812).
 
 You may have noticed that many examples above use the prefix
 `2001:db8::/32`. That prefix is reserved for documentation and should
@@ -1425,7 +1435,7 @@ A PIO with A=L=0 signifies only that the router can act as the first hop
 router for the prefix concerned
 \[[RFC8028](https://www.rfc-editor.org/info/rfc8028)\]. For
 auto-configuration, when a node receives a typical RA/PIO with A=L=1, it
-configures an address for itself, and also records the fact the the
+configures an address for itself, and also records the fact the
 announced prefix is on-link. For example, if the prefix announced in the
 PIO is `2001:db8:4006:80b::/64`, and the pre-defined interface
 identifier for the interface concerned is `a1b3:6d7a:3f65:dd13`, the
@@ -1643,12 +1653,13 @@ should no longer be used. They are replaced by `getaddrinfo()` and
 `getaddrinfo()` provides the programmer with a list of both IPv6 and
 IPv4 addresses, and it is the programmer's job to decide which one to
 use. The order in which addresses are presented to the programmer is
-determined by a local configuration table on the host, in a way
-described by [RFC 6724](https://www.rfc-editor.org/info/rfc6724).
-Unfortunately the standard DHCPv6 mechanism for remote configuration of
-this table \[[RFC7078](https://www.rfc-editor.org/info/rfc7078)\] is not
-widely used. Operators need to be aware of this complexity when
-attempting to cause users to favor IPv6 over IPv4 (or the converse).
+determined by a local configuration table on the host
+\[[RFC6724](https://www.rfc-editor.org/info/rfc6724),
+[RFC10076](https://www.rfc-editor.org/info/rfc10076)\]. Unfortunately
+the standard DHCPv6 mechanism for remote configuration of this table
+\[[RFC7078](https://www.rfc-editor.org/info/rfc7078)\] is not widely
+used. Operators need to be aware of this complexity when attempting to
+cause users to favor IPv6 over IPv4 (or the converse).
 
 Apart from this, in an ideal world DNS for IPv6 should not cause extra
 operational issues. However, in practice, there are some matters of
@@ -1995,8 +2006,9 @@ host will have more than one IPv6 address per interface. Because of the
 presence of multiple addresses in the same address family, there must be
 a process for selecting the source and destination address pair for
 general use. This address selection is described in
-[RFC 6724](https://www.rfc-editor.org/info/rfc6724) and further, more
-complex topics and scenarios can be found in the
+[RFC 6724](https://www.rfc-editor.org/info/rfc6724) and
+[RFC 10076](https://www.rfc-editor.org/info/rfc10076)\]. More complex
+topics and scenarios can be found in the
 \[[6. Multi-prefix operation](#multi-prefix-operation)\]
 section. Address selection is complicated by the flexibility that is
 afforded by the multi-addressing nature of IPv6, and the ability for a
@@ -2026,8 +2038,11 @@ following order:
 1. Prefer privacy addresses
 1. Use longest matching prefix
 
-The default sorting behavior is generally defined by the following
-table:
+The default sorting behavior is defined by a table whose latest version
+is
+[Table 1 in RFC10076](https://www.rfc-editor.org/rfc/rfc10076.html#table-1).
+At the time of writing, many systems still contain the obsolete version
+from \[[RFC6274](https://www.rfc-editor.org/info/rfc6274)\]:
 
 ```
 Prefix                            Prec   Label      
@@ -2050,10 +2065,12 @@ based on the implementation of a given IPv6 network stack and the age of
 the operating system. At the time of this writing there are still
 operating systems that employ aspects of or full implementations of
 [RFC 3484](https://www.rfc-editor.org/info/rfc3484), which was obsoleted
-by [RFC 6724](https://www.rfc-editor.org/info/rfc6724) in 2012. To fully
+by [RFC 6724](https://www.rfc-editor.org/info/rfc6724) in 2012, with an
+important update in 2026
+\[[RFC10076](https://www.rfc-editor.org/info/rfc10076)\]. To fully
 understand address selection, one can reference the file _/etc/gai.conf_
 in a modern Linux system as it has the most succinct example of the
-rules governing the process.
+rules currently governing the process.
 
 ### Changing address selection policy
 
@@ -2076,26 +2093,42 @@ policy would work better.
 ### ULA considerations
 
 In default situations where both IPv4 and ULA are present, IPv4 will be
-the preferred protocol. This is often counter to general understanding
-of how IPv6 behavior works in a dual stacked environment and can be
-observed in the aforementioned _gai.conf_ file with the following line:
+the preferred protocol unless
+[RFC 10076](https://www.rfc-editor.org/info/rfc10076) has been
+implemented. This is often counter to the general understanding of how
+IPv6 behavior works in a dual stacked environment. The aforementioned
+_gai.conf_ file includes the following lines, per
+\[[RFC6724](https://www.rfc-editor.org/info/rfc6724)\]:
 
 ```
 Prefix                            Prec   Label      
-...
-::ffff:0.0.0.0/96                 35     4
+
+::ffff:0.0.0.0/96                 35      4
+fc00::/7                           3     13
 ```
 
-This is the IPv6 conversion of IPv4 address space. Because this block of
-addresses has a higher preference value than ULA addressing, it will be
-preferred by default by the operating system and application due to its
-preference value.
+The first line is the IPv6 representation of IPv4 address space. Because
+this block of addresses has a higher precedence value than ULA
+addressing, it will be preferred by default by the operating system and
+application due to its preference value.
 
-[draft-ietf-v6ops-ula](https://datatracker.ietf.org/doc/draft-ietf-v6ops-ula/)
-described in detail many of the considerations for use of ULA,
-specifically in a dual stacked environment. It should be noted that in
-an IPv6-only environment, the address selection process is generally
-problem free, leveraging the above process.
+In a host updated to support
+[RFC 10076](https://www.rfc-editor.org/info/rfc10076), these two lines
+are replaced by:
+
+```
+Prefix                            Prec   Label      
+
+fc00::/7                          30     13
+::ffff:0:0/96                     20      4
+```
+
+In this case an IPv6 ULA is preferred to IPv4 for communication within
+the site, which is of course the intended use of ULAs.
+
+It should be noted that in an IPv6-only environment, the address
+selection process is generally problem free, leveraging the above
+process.
 
 ### Labels
 
@@ -2517,7 +2550,7 @@ on ISP infrastructure which is primarily IPv6.
 
 DS-Lite (Dual-Stack Lite Broadband Deployments Following IPv4
 Exhaustion) \[[RFC6333](https://www.rfc-editor.org/info/rfc6333)\] uses
-an IPv4-in-IPv6 tunnel between the the ISP's carrier-grade NAT (CGN) and
+an IPv4-in-IPv6 tunnel between the ISP's carrier-grade NAT (CGN) and
 the customer's Customer Edge (CE) router. The customer is given a
 private IPv4 prefix
 \[[RFC1918](https://www.rfc-editor.org/info/rfc1918)\] and the CGN
@@ -2798,7 +2831,7 @@ IPv4 NAT), the term NAPT66 may also be used.
 
 It goes without saying that NAT66 is _never_ justified by a general
 shortage of IPv6 addresses. Like NPTv6, NAT66 should be used only when
-necessary or required. Moreover, is is also very important to understand
+necessary or required. Moreover, it is also very important to understand
 that the intent of these tools is to translate, hence the names. They
 may play a part in compliance requirements, but they are - at their core
 \- translation tools and not security mechanisms. Address translation is
@@ -5043,10 +5076,11 @@ those IETF standards:
 
 ## Site-Local Unicast Addressing
 
-Site-local unicast addressing has an odd place in IPv6. It was originally
-proposed to provide private IPv6 addressing, similar to
+Site-local unicast addressing has an odd place in IPv6. It was
+originally proposed to provide private IPv6 addressing, similar to
 [RFC 1918](https://www.rfc-editor.org/rfc/rfc1918.html). Site-local
-addressing was orginally defined for this special use in Section 2.5.6 of
+addressing was orginally defined for this special use in Section 2.5.6
+of
 [RFC 3513](https://www.rfc-editor.org/rfc/rfc3513.html#section-2.5.6).
 Problems quickly arose for the following reasons:
 
@@ -5059,28 +5093,27 @@ Problems quickly arose for the following reasons:
   means that if sites are merged (e.g., when two companies merge) or
   otherwise cross-routed, either
   1. hosts must be renumbered, or
-  2. a zone identifier must be added to distinguish the nodes, e.g.,
-  `fec0::1234:5678:9abc%1`. This would require non-existent software
-  and operational support.
+  1. a zone identifier must be added to distinguish the nodes, e.g.,
+     `fec0::1234:5678:9abc%1`. This would require non-existent software
+     and operational support.
 
 ### Deprecated but Not Gone
 
 Site-local addresses were soon deprecated by
-[RFC 3879](https://www.rfc-editor.org/rfc/rfc3879).
-However, even with this deprecation, traces remain in documents and
-have caused significant confusion.
+[RFC 3879](https://www.rfc-editor.org/rfc/rfc3879). However, even with
+this deprecation, traces remain in documents and have caused significant
+confusion.
 [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291.html#section-2.5.7)
 mentions this deprecation.
 
-- RFC 3879 also states that the prefix fec0::/10
-  "MUST NOT be reassigned for other use except by a future IETF
-  standards action." Given that, it cannot be reabsorbed into the IANA
-  Global Unicast address space.
+- RFC 3879 also states that the prefix fec0::/10 "MUST NOT be reassigned
+  for other use except by a future IETF standards action." Given that,
+  it cannot be reabsorbed into the IANA Global Unicast address space.
 - It is also listed as a separate prefix in the IPv6 Prefix Policy Table
   outlined in [RFC 6724](https://www.rfc-editor.org/rfc/rfc6724.html)
   with label 11 and precedence 1.
-- RFC 3879 and RFC 4291 both state that existing implementations and deployments
-  may continue to use the site-local prefix.
+- RFC 3879 and RFC 4291 both state that existing implementations and
+  deployments may continue to use the site-local prefix.
 
 Despite this, site-local unicast addressing is effectively obsolete and
 should not be taught in training or mentioned as part of the IPv6
@@ -5093,27 +5126,25 @@ Several obsolete address types are listed at the end of
 
 ## The problem of extension headers
 
-Adding new extension headers, including new hop-by-hop
-options, has proved very hard in practice, since
-security and denial-of-service concerns mean that they
-are often blocked at network boundaries. They also make it
-difficult for technologies such as load balancers to rapidly
-identify the transport header in a packet.
-(More details at the end of
+Adding new extension headers, including new hop-by-hop options, has
+proved very hard in practice, since security and denial-of-service
+concerns mean that they are often blocked at network boundaries. They
+also make it difficult for technologies such as load balancers to
+rapidly identify the transport header in a packet. (More details at the
+end of
 [2. Extension headers and options](#extension-headers-and-options).)
 
 In particular, Router Alert has been deprecated for future protocols
-  \[[RFC9805](https://www.rfc-editor.org/info/rfc9805)\].
+\[[RFC9805](https://www.rfc-editor.org/info/rfc9805)\].
 
 ## Secure Neighbor Discovery (SeND)
 
 SeND \[[RFC3971](https://www.rfc-editor.org/info/rfc3971)\]
 \[[RFC6494](https://www.rfc-editor.org/info/rfc6494)\]
 \[[RFC6495](https://www.rfc-editor.org/info/rfc6495)\]
-\[[RFC6980](https://www.rfc-editor.org/info/rfc6980)\]
-is hardly deployed because of its complexity and lack of adequate
-implementations. Instead, operators tend 
-to deploy Router Advertisement Guard
+\[[RFC6980](https://www.rfc-editor.org/info/rfc6980)\] is hardly
+deployed because of its complexity and lack of adequate implementations.
+Instead, operators tend to deploy Router Advertisement Guard
 \[[RFC6105](https://www.rfc-editor.org/info/rfc6105)\]
 \[[RFC7113](https://www.rfc-editor.org/info/rfc7113)\].
 
@@ -5121,6 +5152,16 @@ to deploy Router Advertisement Guard
 
 Older IPv4/IPv6 coexistence mechanisms are described in
 [3. Obsolete techniques](#obsolete-techniques).
+
+## Multihoming
+
+Several attempts at a comprehensive multihoming solution for IPv6 have
+been made, without success. In particular, SHIM6 (Site Multihoming by
+IPv6 Intermediation) proved impractical to deploy
+\[[RFC5533](https://www.rfc-editor.org/info/rfc5533),
+[RFC5534](https://www.rfc-editor.org/info/rfc5534),
+[RFC5535](https://www.rfc-editor.org/info/rfc5535),
+[RFC6316](https://www.rfc-editor.org/info/rfc6316)\].
 
 <!-- ## Name (add plain section names like that) -->
 
@@ -5147,7 +5188,7 @@ to look at the current status of an RFC before trusting it. For example,
 the current status of the 2017 version of the main IPv6 standard is
 shown at [this info page](https://www.rfc-editor.org/info/rfc8200).
 Every RFC has an info page in the format
-`https://www.rfc-editor.org/info/rfcNNNN`, where `NNNN` is the RFC
+`https://www.rfc-editor.org/info/rfcNNNNN`, where `NNNNN` is the RFC
 number (without leading zeros). If an RFC is marked as "Obsoleted by" it
 should normally be ignored - look instead at the newer RFC that replaces
 it. Thus, any reference to RFC 2460 should be treated as a reference to
@@ -5251,9 +5292,10 @@ IPv6. However, any source that is more than one or two years old is
 likely to be out of date in some aspects, and discuss obsolete
 deployment options. Here are some starting points:
 
+- There is a free, advertising-free knowledge base at [https://kb.isp6.net](https://kb.isp6.net) - IPv6 fundamentals, BYOIP guides for AWS/Azure/GCP, and reference architectures, written for engineers deploying IPv6 in practice as well as the managers who must sponsor it.
+
 - [Inessential IPv6](https://docs.google.com/document/d/1WohukYWdlFcEaSm-SQtX5Zgrkr-FZiZnfhlvoFi5Bl0/edit).
-  This project overlaps in intent with book6 so we will attempt to
-  coordinate.
+  This project overlaps in intent with book6. (Last update seen in 2023.)
 
 - [The JANET technical guide to IPv6](https://repository.jisc.ac.uk/8349/1/janet-ipv6-technical-guide.pdf)
   (2021)
@@ -5303,9 +5345,9 @@ about old Informational or Experimental RFCs - they may be misleading as
 well as out of date. Also see
 [10. Obsolete Features in IPv6](#obsolete-features-in-ipv6).
 
-RFCbib6 run at 2026-04-26 15:11:32 UTC+1200 (506 RFCs found)
+RFCbib6 run at 2026-12-01 16:47:03 UTC+1300 (520 RFCs found)
 
-### Standards Track (272 RFCs)
+### Standards Track (283 RFCs)
 
 - [RFC 2080](https://www.rfc-editor.org/info/rfc2080): RIPng for IPv6
 - [RFC 2428](https://www.rfc-editor.org/info/rfc2428): FTP Extensions
@@ -5370,6 +5412,8 @@ RFCbib6 run at 2026-04-26 15:11:32 UTC+1200 (506 RFCs found)
   options for Dynamic Host Configuration Protocol for IPv6 (DHCPv6)
 - [RFC 3776](https://www.rfc-editor.org/info/rfc3776): Using IPsec to
   Protect Mobile IPv6 Signaling Between Mobile Nodes and Home Agents
+- [RFC 3879](https://www.rfc-editor.org/info/rfc3879): Deprecating Site
+  Local Addresses
 - [RFC 3898](https://www.rfc-editor.org/info/rfc3898): Network
   Information Service (NIS) Configuration Options for Dynamic Host
   Configuration Protocol for IPv6 (DHCPv6)
@@ -5377,8 +5421,15 @@ RFCbib6 run at 2026-04-26 15:11:32 UTC+1200 (506 RFCs found)
   Rendezvous Point (RP) Address in an IPv6 Multicast Address
 - [RFC 4007](https://www.rfc-editor.org/info/rfc4007): IPv6 Scoped
   Address Architecture
+- [RFC 4022](https://www.rfc-editor.org/info/rfc4022): Management
+  Information Base for the Transmission Control Protocol (TCP)
 - [RFC 4075](https://www.rfc-editor.org/info/rfc4075): Simple Network
   Time Protocol (SNTP) Configuration Option for DHCPv6
+- [RFC 4087](https://www.rfc-editor.org/info/rfc4087): IP Tunnel MIB
+- [RFC 4113](https://www.rfc-editor.org/info/rfc4113): Management
+  Information Base for the User Datagram Protocol (UDP)
+- [RFC 4191](https://www.rfc-editor.org/info/rfc4191): Default Router
+  Preferences and More-Specific Routes
 - [RFC 4193](https://www.rfc-editor.org/info/rfc4193): Unique Local IPv6
   Unicast Addresses
 - [RFC 4213](https://www.rfc-editor.org/info/rfc4213): Basic Transition
@@ -5387,6 +5438,10 @@ RFCbib6 run at 2026-04-26 15:11:32 UTC+1200 (506 RFCs found)
   Identifier Option for Mobile IPv6 (MIPv6)
 - [RFC 4291](https://www.rfc-editor.org/info/rfc4291): IP Version 6
   Addressing Architecture
+- [RFC 4292](https://www.rfc-editor.org/info/rfc4292): IP Forwarding
+  Table MIB
+- [RFC 4293](https://www.rfc-editor.org/info/rfc4293): Management
+  Information Base for the Internet Protocol (IP)
 - [RFC 4295](https://www.rfc-editor.org/info/rfc4295): Mobile IPv6
   Management Information Base
 - [RFC 4311](https://www.rfc-editor.org/info/rfc4311): IPv6
@@ -5895,12 +5950,18 @@ RFCbib6 run at 2026-04-26 15:11:32 UTC+1200 (506 RFCs found)
   Registration for IPv6 Neighbor Discovery
 - [RFC 9928](https://www.rfc-editor.org/info/rfc9928): DHCPv4 over
   DHCPv6 with Relay Agent Support
+- [RFC 10028](https://www.rfc-editor.org/info/rfc10028): Updates to
+  Dynamic IPv6 Multicast Address Group IDs
+- [RFC 10038](https://www.rfc-editor.org/info/rfc10038): Distributing
+  the Segment Routing over IPv6 (SRv6) Locator Using DHCPv6
+- [RFC 10075](https://www.rfc-editor.org/info/rfc10075): The SNAC Router
+  Flag in ICMPv6 Router Advertisement Messages
+- [RFC 10094](https://www.rfc-editor.org/info/rfc10094): Clarifying
+  Segment Routing over IPv6 (SRv6) Segment Identifier (SID) List
+  Processing
 
 ### Best Current Practice (16 RFCs)
 
-- [RFC 3901](https://www.rfc-editor.org/info/rfc3901)
-  ([BCP 91](https://www.rfc-editor.org/info/bcp91)): DNS IPv6 Transport
-  Operational Guidelines
 - [RFC 5855](https://www.rfc-editor.org/info/rfc5855)
   ([BCP 155](https://www.rfc-editor.org/info/bcp155)): Nameservers for
   IPv4 and IPv6 Reverse Zones
@@ -5947,8 +6008,11 @@ RFCbib6 run at 2026-04-26 15:11:32 UTC+1200 (506 RFCs found)
 - [RFC 9812](https://www.rfc-editor.org/info/rfc9812)
   ([BCP 242](https://www.rfc-editor.org/info/bcp242)): Clarification of
   IPv6 Address Allocation Policy
+- [RFC 10001](https://www.rfc-editor.org/info/rfc10001)
+  ([BCP 91](https://www.rfc-editor.org/info/bcp91)): Operational
+  Guidelines for DNS Transport in Mixed IPv4/IPv6 Environments
 
-### Informational (193 RFCs)
+### Informational (195 RFCs)
 
 - [RFC 1809](https://www.rfc-editor.org/info/rfc1809): Using the Flow
   Label Field in IPv6
@@ -5962,6 +6026,10 @@ RFCbib6 run at 2026-04-26 15:11:32 UTC+1200 (506 RFCs found)
   of IPv6 Transition
 - [RFC 2375](https://www.rfc-editor.org/info/rfc2375): IPv6 Multicast
   Address Assignments
+- [RFC 2772](https://www.rfc-editor.org/info/rfc2772): 6Bone Backbone
+  Routing Guidelines
+- [RFC 2921](https://www.rfc-editor.org/info/rfc2921): 6BONE pTLA and
+  pNLA Formats (pTLA)
 - [RFC 2928](https://www.rfc-editor.org/info/rfc2928): Initial IPv6
   Sub-TLA ID Assignments
 - [RFC 3053](https://www.rfc-editor.org/info/rfc3053): IPv6 Tunnel
@@ -6377,8 +6445,10 @@ RFCbib6 run at 2026-04-26 15:11:32 UTC+1200 (506 RFCs found)
 - [RFC 9898](https://www.rfc-editor.org/info/rfc9898): Neighbor
   Discovery Considerations in IPv6 Deployments
 
-### Experimental (25 RFCs)
+### Experimental (26 RFCs)
 
+- [RFC 4389](https://www.rfc-editor.org/info/rfc4389): Neighbor
+  Discovery Proxies (ND Proxy)
 - [RFC 4620](https://www.rfc-editor.org/info/rfc4620): IPv6 Node
   Information Queries
 - [RFC 5514](https://www.rfc-editor.org/info/rfc5514): IPv6 over Social
@@ -6723,7 +6793,7 @@ Section text goes here
 
 ![book6 logo](book6logo.png)
 
-Generated at 2026-05-14 10:21:31 UTC+1200
+Generated at 2026-12-01 16:59:16 UTC+1300
 
 This index was created automatically, so it's dumb. It is not case-sensitive. It has links to each section that mentions each keyword.
 If you think any keywords are missing, please raise an issue (use link on GitHub toolbar).
@@ -7124,6 +7194,7 @@ If you think any keywords are missing, please raise an issue (use link on GitHub
 [multihoming ¶](#multi-prefix-operation)
 [¶](#multihoming)
 [¶](#deployment-in-the-enterprise)
+[¶](#obsolete-features-in-ipv6)
 
 [NAT464 ¶](#translation-and-ipv4-as-a-service)
 
@@ -7168,6 +7239,7 @@ If you think any keywords are missing, please raise an issue (use link on GitHub
 [obsolete ¶](#how-to-keep-up-to-date)
 [¶](#addresses)
 [¶](#dns)
+[¶](#source-and-destination-address-selection)
 [¶](#obsolete-techniques)
 [¶](#tunnels)
 [¶](#obsolete-features-in-ipv6)
@@ -7329,6 +7401,9 @@ If you think any keywords are missing, please raise an issue (use link on GitHub
 [¶](#obsolete-features-in-ipv6)
 [¶](#further-reading)
 
+[SHIM6 ¶](#multihoming)
+[¶](#obsolete-features-in-ipv6)
+
 [SIP ¶](#why-ipv6-is-so-complicated)
 [¶](#why-version-6)
 [¶](#transport-protocols)
@@ -7413,7 +7488,7 @@ If you think any keywords are missing, please raise an issue (use link on GitHub
 
 ![book6 logo](book6logo.png)
 
-Generated at 2026-05-14 10:21:31 UTC+1200
+Generated at 2026-12-01 16:59:16 UTC+1300
 
 This index was created automatically, so it's dumb. It has links to each section that mentions each citation.
 <!-- Link lines generated automatically; do not delete -->
@@ -7463,6 +7538,8 @@ This index was created automatically, so it's dumb. It has links to each section
 [RFC1752 ¶](#why-ipv6-is-so-complicated)
 
 [RFC1819 ¶](#why-version-6)
+
+[RFC1881 ¶](#addresses)
 
 [RFC1883 ¶](#why-version-6)
 
@@ -7623,6 +7700,11 @@ This index was created automatically, so it's dumb. It has links to each section
 [¶](#routing-operation)
 
 [RFC5533 ¶](#multihoming)
+[¶](#obsolete-features-in-ipv6)
+
+[RFC5534 ¶](#obsolete-features-in-ipv6)
+
+[RFC5535 ¶](#obsolete-features-in-ipv6)
 
 [RFC5569 ¶](#obsolete-techniques)
 
@@ -7666,6 +7748,8 @@ This index was created automatically, so it's dumb. It has links to each section
 [RFC6264 ¶](#obsolete-techniques)
 [¶](#tunnels)
 
+[RFC6274 ¶](#source-and-destination-address-selection)
+
 [RFC6275 ¶](#obsolete-features-in-ipv6)
 
 [RFC6296 ¶](#translation-and-ipv4-as-a-service)
@@ -7674,6 +7758,8 @@ This index was created automatically, so it's dumb. It has links to each section
 
 [RFC6314 ¶](#translation-and-ipv4-as-a-service)
 [¶](#multihoming)
+
+[RFC6316 ¶](#obsolete-features-in-ipv6)
 
 [RFC6333 ¶](#dual-stack-scenarios)
 [¶](#translation-and-ipv4-as-a-service)
@@ -7953,6 +8039,8 @@ This index was created automatically, so it's dumb. It has links to each section
 
 [RFC9805 ¶](#extension-headers-and-options)
 [¶](#obsolete-features-in-ipv6)
+
+[RFC9812 ¶](#addresses)
 
 [RFC9818 ¶](#prefix-per-host)
 

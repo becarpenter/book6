@@ -7,8 +7,8 @@ presence of multiple addresses in the same address family, there must be
 a process for selecting the source and destination address pair for
 general use. This address selection is described in
 [RFC 6724](https://www.rfc-editor.org/info/rfc6724) and
-{{{RFC10076}}.
-More complex topics and scenarios can be found in the
+[RFC 10076](https://www.rfc-editor.org/info/rfc10076)\]. More complex
+topics and scenarios can be found in the
 \[[6. Multi-prefix operation](../06.%20Management%20and%20Operations/Multi-prefix%20operation.md)\]
 section. Address selection is complicated by the flexibility that is
 afforded by the multi-addressing nature of IPv6, and the ability for a
@@ -38,10 +38,11 @@ following order:
 1. Prefer privacy addresses
 1. Use longest matching prefix
 
-The default sorting behavior is defined by a
-table whose latest version is [Table 1 in RFC10076](https://www.rfc-editor.org/rfc/rfc10076.html#table-1).
-At the time of writing, many systems still contain the
-obsolete version from {{RFC6274}}:
+The default sorting behavior is defined by a table whose latest version
+is
+[Table 1 in RFC10076](https://www.rfc-editor.org/rfc/rfc10076.html#table-1).
+At the time of writing, many systems still contain the obsolete version
+from \[[RFC6274](https://www.rfc-editor.org/info/rfc6274)\]:
 
 ```
 Prefix                            Prec   Label      
@@ -64,7 +65,9 @@ based on the implementation of a given IPv6 network stack and the age of
 the operating system. At the time of this writing there are still
 operating systems that employ aspects of or full implementations of
 [RFC 3484](https://www.rfc-editor.org/info/rfc3484), which was obsoleted
-by [RFC 6724](https://www.rfc-editor.org/info/rfc6724) in 2012, with an important update in 2026 {{RFC10076}}. To fully
+by [RFC 6724](https://www.rfc-editor.org/info/rfc6724) in 2012, with an
+important update in 2026
+\[[RFC10076](https://www.rfc-editor.org/info/rfc10076)\]. To fully
 understand address selection, one can reference the file _/etc/gai.conf_
 in a modern Linux system as it has the most succinct example of the
 rules currently governing the process.
@@ -90,11 +93,12 @@ policy would work better.
 ### ULA considerations
 
 In default situations where both IPv4 and ULA are present, IPv4 will be
-the preferred protocol unless {{{RFC10076}}} has been implemented.
-This is often counter to the general understanding
-of how IPv6 behavior works in a dual stacked environment.
-The aforementioned _gai.conf_ file includes the following lines,
-per {{RFC6724}}:
+the preferred protocol unless
+[RFC 10076](https://www.rfc-editor.org/info/rfc10076) has been
+implemented. This is often counter to the general understanding of how
+IPv6 behavior works in a dual stacked environment. The aforementioned
+_gai.conf_ file includes the following lines, per
+\[[RFC6724](https://www.rfc-editor.org/info/rfc6724)\]:
 
 ```
 Prefix                            Prec   Label      
@@ -103,12 +107,14 @@ Prefix                            Prec   Label
 fc00::/7                           3     13
 ```
 
-The first line is the IPv6 representation of IPv4 address space. Because this block of
-addresses has a higher precedence value than ULA addressing, it will be
-preferred by default by the operating system and application due to its
-preference value.
+The first line is the IPv6 representation of IPv4 address space. Because
+this block of addresses has a higher precedence value than ULA
+addressing, it will be preferred by default by the operating system and
+application due to its preference value.
 
-In a host updated to support {{{RFC10076}}}, these two lines are replaced by:
+In a host updated to support
+[RFC 10076](https://www.rfc-editor.org/info/rfc10076), these two lines
+are replaced by:
 
 ```
 Prefix                            Prec   Label      
@@ -117,12 +123,12 @@ fc00::/7                          30     13
 ::ffff:0:0/96                     20      4
 ```
 
-In this case an IPv6 ULA is preferred to IPv4 for communication
-within the site, which is of course the intended use of ULAs. 
+In this case an IPv6 ULA is preferred to IPv4 for communication within
+the site, which is of course the intended use of ULAs.
 
-It should be noted that in
-an IPv6-only environment, the address selection process is generally
-problem free, leveraging the above process.
+It should be noted that in an IPv6-only environment, the address
+selection process is generally problem free, leveraging the above
+process.
 
 ### Labels
 

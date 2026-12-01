@@ -1,7 +1,7 @@
 # book6 Main Index
 <img src="./book6logo.png" alt="book6 logo" width="200px" height="auto"/>
 
-Generated at 2026-05-14 10:21:31 UTC+1200
+Generated at 2026-12-01 16:59:16 UTC+1300
 
 This index was created automatically, so it's dumb. It is not case-sensitive. It has links to each section that mentions each keyword.
 If you think any keywords are missing, please raise an issue (use link on GitHub toolbar).
@@ -402,6 +402,7 @@ If you think any keywords are missing, please raise an issue (use link on GitHub
 [multihoming ●](./06.%20Management%20and%20Operations/Multi-prefix%20operation.md)
 [●](./06.%20Management%20and%20Operations/Multihoming.md)
 [●](./08.%20Deployment%20Status/Deployment%20in%20the%20enterprise.md)
+[●](./10.%20Obsolete%20Features%20in%20IPv6/10.%20Obsolete%20Features%20in%20IPv6.md)
 
 [NAT464 ●](./03.%20Coexistence%20with%20Legacy%20IPv4/Translation%20and%20IPv4%20as%20a%20service.md)
 
@@ -446,6 +447,7 @@ If you think any keywords are missing, please raise an issue (use link on GitHub
 [obsolete ●](./01.%20Introduction%20and%20Foreword/How%20to%20keep%20up%20to%20date.md)
 [●](./02.%20IPv6%20Basic%20Technology/Addresses.md)
 [●](./02.%20IPv6%20Basic%20Technology/DNS.md)
+[●](./02.%20IPv6%20Basic%20Technology/Source%20and%20Destination%20Address%20Selection.md)
 [●](./03.%20Coexistence%20with%20Legacy%20IPv4/Obsolete%20techniques.md)
 [●](./03.%20Coexistence%20with%20Legacy%20IPv4/Tunnels.md)
 [●](./10.%20Obsolete%20Features%20in%20IPv6/10.%20Obsolete%20Features%20in%20IPv6.md)
@@ -606,6 +608,9 @@ If you think any keywords are missing, please raise an issue (use link on GitHub
 [●](./08.%20Deployment%20Status/Deployment%20in%20the%20enterprise.md)
 [●](./10.%20Obsolete%20Features%20in%20IPv6/10.%20Obsolete%20Features%20in%20IPv6.md)
 [●](./20.%20Further%20Reading/20.%20Further%20Reading.md)
+
+[SHIM6 ●](./06.%20Management%20and%20Operations/Multihoming.md)
+[●](./10.%20Obsolete%20Features%20in%20IPv6/10.%20Obsolete%20Features%20in%20IPv6.md)
 
 [SIP ●](./01.%20Introduction%20and%20Foreword/Why%20IPv6%20is%20so%20complicated.md)
 [●](./01.%20Introduction%20and%20Foreword/Why%20version%206.md)

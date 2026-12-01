@@ -1,7 +1,7 @@
 # book6 Citation Index
 <img src="./book6logo.png" alt="book6 logo" width="200px" height="auto"/>
 
-Generated at 2026-05-14 10:21:31 UTC+1200
+Generated at 2026-12-01 16:59:16 UTC+1300
 
 This index was created automatically, so it's dumb. It has links to each section that mentions each citation.
 <!-- Link lines generated automatically; do not delete -->
@@ -51,6 +51,8 @@ This index was created automatically, so it's dumb. It has links to each section
 [RFC1752 ●](./01.%20Introduction%20and%20Foreword/Why%20IPv6%20is%20so%20complicated.md)
 
 [RFC1819 ●](./01.%20Introduction%20and%20Foreword/Why%20version%206.md)
+
+[RFC1881 ●](./02.%20IPv6%20Basic%20Technology/Addresses.md)
 
 [RFC1883 ●](./01.%20Introduction%20and%20Foreword/Why%20version%206.md)
 
@@ -211,6 +213,11 @@ This index was created automatically, so it's dumb. It has links to each section
 [●](./06.%20Management%20and%20Operations/Routing%20operation.md)
 
 [RFC5533 ●](./06.%20Management%20and%20Operations/Multihoming.md)
+[●](./10.%20Obsolete%20Features%20in%20IPv6/10.%20Obsolete%20Features%20in%20IPv6.md)
+
+[RFC5534 ●](./10.%20Obsolete%20Features%20in%20IPv6/10.%20Obsolete%20Features%20in%20IPv6.md)
+
+[RFC5535 ●](./10.%20Obsolete%20Features%20in%20IPv6/10.%20Obsolete%20Features%20in%20IPv6.md)
 
 [RFC5569 ●](./03.%20Coexistence%20with%20Legacy%20IPv4/Obsolete%20techniques.md)
 
@@ -254,6 +261,8 @@ This index was created automatically, so it's dumb. It has links to each section
 [RFC6264 ●](./03.%20Coexistence%20with%20Legacy%20IPv4/Obsolete%20techniques.md)
 [●](./03.%20Coexistence%20with%20Legacy%20IPv4/Tunnels.md)
 
+[RFC6274 ●](./02.%20IPv6%20Basic%20Technology/Source%20and%20Destination%20Address%20Selection.md)
+
 [RFC6275 ●](./10.%20Obsolete%20Features%20in%20IPv6/10.%20Obsolete%20Features%20in%20IPv6.md)
 
 [RFC6296 ●](./03.%20Coexistence%20with%20Legacy%20IPv4/Translation%20and%20IPv4%20as%20a%20service.md)
@@ -262,6 +271,8 @@ This index was created automatically, so it's dumb. It has links to each section
 
 [RFC6314 ●](./03.%20Coexistence%20with%20Legacy%20IPv4/Translation%20and%20IPv4%20as%20a%20service.md)
 [●](./06.%20Management%20and%20Operations/Multihoming.md)
+
+[RFC6316 ●](./10.%20Obsolete%20Features%20in%20IPv6/10.%20Obsolete%20Features%20in%20IPv6.md)
 
 [RFC6333 ●](./03.%20Coexistence%20with%20Legacy%20IPv4/Dual%20stack%20scenarios.md)
 [●](./03.%20Coexistence%20with%20Legacy%20IPv4/Translation%20and%20IPv4%20as%20a%20service.md)
@@ -541,6 +552,8 @@ This index was created automatically, so it's dumb. It has links to each section
 
 [RFC9805 ●](./02.%20IPv6%20Basic%20Technology/Extension%20headers%20and%20options.md)
 [●](./10.%20Obsolete%20Features%20in%20IPv6/10.%20Obsolete%20Features%20in%20IPv6.md)
+
+[RFC9812 ●](./02.%20IPv6%20Basic%20Technology/Addresses.md)
 
 [RFC9818 ●](./05.%20Network%20Design/Prefix%20per%20Host.md)
 

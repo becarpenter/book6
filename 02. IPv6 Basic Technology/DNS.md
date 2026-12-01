@@ -27,11 +27,12 @@ should no longer be used. They are replaced by `getaddrinfo()` and
 IPv4 addresses, and it is the programmer's job to decide which one to
 use. The order in which addresses are presented to the programmer is
 determined by a local configuration table on the host
-{{RFC6724}}{{RFC10076}}.
-Unfortunately the standard DHCPv6 mechanism for remote configuration of
-this table \[[RFC7078](https://www.rfc-editor.org/info/rfc7078)\] is not
-widely used. Operators need to be aware of this complexity when
-attempting to cause users to favor IPv6 over IPv4 (or the converse).
+\[[RFC6724](https://www.rfc-editor.org/info/rfc6724),
+[RFC10076](https://www.rfc-editor.org/info/rfc10076)\]. Unfortunately
+the standard DHCPv6 mechanism for remote configuration of this table
+\[[RFC7078](https://www.rfc-editor.org/info/rfc7078)\] is not widely
+used. Operators need to be aware of this complexity when attempting to
+cause users to favor IPv6 over IPv4 (or the converse).
 
 Apart from this, in an ideal world DNS for IPv6 should not cause extra
 operational issues. However, in practice, there are some matters of

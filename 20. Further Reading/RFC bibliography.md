@@ -8,7 +8,7 @@ about old Informational or Experimental RFCs - they may be misleading as
 well as out of date. Also see
 [10. Obsolete Features in IPv6](../10.%20Obsolete%20Features%20in%20IPv6/10.%20Obsolete%20Features%20in%20IPv6.md).
 
-RFCbib6 run at 2026-11-21 19:41:53 UTC+1300 (520 RFCs found)
+RFCbib6 run at 2026-12-01 16:47:03 UTC+1300 (520 RFCs found)
 
 ### Standards Track (283 RFCs)
 
