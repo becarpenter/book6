@@ -28,7 +28,7 @@ Released under the Creative Commons Attribution 4.0 license, known as CC BY 4.0.
 
 
 
-Version captured at 2026-12-01 17:28:26 UTC+1300
+Version captured at 2026-12-02 10:04:03 UTC+1300
 # Introduction and Foreword
 
 
@@ -2007,7 +2007,7 @@ presence of multiple addresses in the same address family, there must be
 a process for selecting the source and destination address pair for
 general use. This address selection is described in
 [RFC 6724](https://www.rfc-editor.org/info/rfc6724) and
-[RFC 10076](https://www.rfc-editor.org/info/rfc10076)\]. More complex
+[RFC 10076](https://www.rfc-editor.org/info/rfc10076). More complex
 topics and scenarios can be found in the
 \[[6. Multi-prefix operation](#multi-prefix-operation)\]
 section. Address selection is complicated by the flexibility that is
@@ -6795,7 +6795,7 @@ Section text goes here
 
 ![book6 logo](book6logo.png)
 
-Generated at 2026-12-01 17:24:09 UTC+1300
+Generated at 2026-12-02 09:59:15 UTC+1300
 
 This index was created automatically, so it's dumb. It is not case-sensitive. It has links to each section that mentions each keyword.
 If you think any keywords are missing, please raise an issue (use link on GitHub toolbar).
@@ -7490,10 +7490,16 @@ If you think any keywords are missing, please raise an issue (use link on GitHub
 
 ![book6 logo](book6logo.png)
 
-Generated at 2026-12-01 17:24:09 UTC+1300
+Generated at 2026-12-02 09:59:15 UTC+1300
 
 This index was created automatically, so it's dumb. It has links to each section that mentions each citation.
 <!-- Link lines generated automatically; do not delete -->
+[BCP38 ¶](#filtering)
+
+[BCP84 ¶](#multi-prefix-operation)
+
+[BCP91 ¶](#dns)
+
 [BCP157 ¶](#addresses)
 
 [BCP177 ¶](#coexistence-with-legacy-ipv4)
@@ -7509,15 +7515,12 @@ This index was created automatically, so it's dumb. It has links to each section
 
 [BCP230 ¶](#extension-headers-and-options)
 
-[BCP38 ¶](#filtering)
+[RFC762 ¶](#why-version-6)
 
-[BCP84 ¶](#multi-prefix-operation)
+[RFC768 ¶](#transport-protocols)
 
-[BCP91 ¶](#dns)
-
-[RFC10076 ¶](#how-an-application-programmer-sees-ipv6)
-[¶](#dns)
-[¶](#source-and-destination-address-selection)
+[RFC791 ¶](#why-version-6)
+[¶](#traffic-class-and-flow-label)
 
 [RFC1190 ¶](#why-version-6)
 
@@ -7871,12 +7874,8 @@ This index was created automatically, so it's dumb. It has links to each section
 
 [RFC7610 ¶](#layer-2-considerations)
 
-[RFC762 ¶](#why-version-6)
-
 [RFC7676 ¶](#layer-2-functions)
 [¶](#tunnels)
-
-[RFC768 ¶](#transport-protocols)
 
 [RFC7690 ¶](#extension-headers-and-options)
 [¶](#packet-size-and-jumbo-frames)
@@ -7897,9 +7896,6 @@ This index was created automatically, so it's dumb. It has links to each section
 [RFC7872 ¶](#extension-headers-and-options)
 
 [RFC7915 ¶](#translation-and-ipv4-as-a-service)
-
-[RFC791 ¶](#why-version-6)
-[¶](#traffic-class-and-flow-label)
 
 [RFC7943 ¶](#security-operation)
 
@@ -8060,7 +8056,9 @@ This index was created automatically, so it's dumb. It has links to each section
 [¶](#address-planning)
 [¶](#prefix-per-host)
 
-[STD103 ¶](#translation-and-ipv4-as-a-service)
+[RFC10076 ¶](#how-an-application-programmer-sees-ipv6)
+[¶](#dns)
+[¶](#source-and-destination-address-selection)
 
 [STD7 ¶](#transport-protocols)
 
@@ -8069,6 +8067,8 @@ This index was created automatically, so it's dumb. It has links to each section
 [¶](#markdown-usage)
 
 [STD87 ¶](#extension-headers-and-options)
+
+[STD103 ¶](#translation-and-ipv4-as-a-service)
 
 
 ### [<ins>Back to main Contents</ins>](#list-of-contents)
