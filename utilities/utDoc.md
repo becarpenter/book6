@@ -191,6 +191,18 @@ This is converted later to a genuine pagebreak.
 
 Further info is in the `pdf` directory.
 
+### GitHub Pages version
+
+To update the [GitHub pages version](https://becarpenter.github.io/book6/), do the following:
+
+1. _Copy_ the latest `baked.pdf` and `baked.epub` files from `/pdf` to `/docs`.
+
+2. _Rename_ them both as `book6.*`.
+
+3. On GitHub, select  __Settings > Pages > Build and deployment__,
+select the __main__ branch and the __docs__ folder, click __Save__,
+and wait a few minutes.
+
 ### fixCites
 
 This is a one-off utility that fixes a particular issue in
