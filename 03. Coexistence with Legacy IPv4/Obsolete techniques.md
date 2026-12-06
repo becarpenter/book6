@@ -33,6 +33,7 @@ preprint [here](https://dataplane.org/jtk/publications/kgkp-pam-21.pdf).
 
 - Teredo: Tunneling IPv6 over UDP through Network Address Translations
   (NATs) \[[RFC4380](https://www.rfc-editor.org/info/rfc4380)\].
+  Continued use of Teredo by Xbox devices has been reported as late as 2026.
 
 - SOCKS-based IPv6/IPv4 Gateway
   \[[RFC3089](https://www.rfc-editor.org/info/rfc3089)\].
