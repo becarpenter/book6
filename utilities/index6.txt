@@ -76,6 +76,8 @@ PLAT
 6PE
 DS-Lite
 MAP
+MAP-E
+MAP-T
 Lw6o4
 6to4
 Teredo
