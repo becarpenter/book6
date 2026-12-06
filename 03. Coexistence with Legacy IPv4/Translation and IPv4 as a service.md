@@ -155,7 +155,8 @@ The following figure illustrates such a scenario.
   MAP needs a rather big IPv4 address space to be reserved for all
   clients (even when disconnected) and MAP is not available by default
   on the majority of Mobile OSes. As a result, MAP has a small market
-  share.
+  share. Incompatibility between MAP-T and certain user devices such
+  as Xbox has been reported.
 
 ### IPv4 as a service for mobile devices
 
