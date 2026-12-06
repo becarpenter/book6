@@ -120,9 +120,9 @@ various technologies:
   \[[RFC6333](https://www.rfc-editor.org/info/rfc6333)\]
 - lw4o6 (Lightweight 4over6)
   \[[RFC7596](https://www.rfc-editor.org/info/rfc7596)\]
-- MAP E (Mapping of Address and Port with Encapsulation)
+- MAP-E (Mapping of Address and Port with Encapsulation)
   \[[RFC7597](https://www.rfc-editor.org/info/rfc7597)\]
-- MAP T (Mapping of Address and Port using Translation)
+- MAP-T (Mapping of Address and Port using Translation)
   \[[RFC7599](https://www.rfc-editor.org/info/rfc7599)\].
 
 [RFC 9313](https://www.rfc-editor.org/info/rfc9313) has a good overview
