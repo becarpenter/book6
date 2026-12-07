@@ -211,10 +211,14 @@ alternative or new proposal would be the same. Setting aside IPv6,
 consider that all of the following examples have taken decades, not
 years, to deploy Internet-wide:
 
-1. Retiring frame relay
+1. Retiring frame relay*
 1. Replacing ATM
 1. Deploying DNSSEC
 1. Deploying RPKI
+
+*Rumour has it that the great US air traffic control failure in November
+2026 was an unintended side effect of work to replace a frame relay network
+with a BGP/MPLS network.
 
 ### Conclusion
 
