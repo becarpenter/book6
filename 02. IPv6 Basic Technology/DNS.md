@@ -48,6 +48,22 @@ concern:
 
 - Considerations for Reverse DNS in IPv6 for Internet Service Providers
   are documented in [RFC 8501](https://www.rfc-editor.org/info/rfc8501).
+  However, ISPs will often create a dummy PTR record
+  leading to a generic name such as `default-rdns.example.net`.
+
+- Reverse DNS controlled by end-user sites is challenging. Dynamic IPv6 reverse DNS is not automatic,
+  so there is a provisioning gap. PTR records under ip6.arpa are authoritative only in the zone
+  covering a user's assigned prefix; authority for this zone is held by the upstream ISP or
+  hosting provider. Dynamic prefixes (typically assigned via DHCPv6-PD) and
+  temporary SLAAC interface identifiers can both change addresses unpredictably. Therefore,
+  keeping AAAA and PTR records in sync requires either a delegated reverse zone controlled
+  by the end-user, or a provider API available to the end-user. This also requires a trigger
+  (prefix-change hook or DDNS client) that rewrites records fast enough, with low TTLs,
+  to avoid stale DNS query answers. This is of course problematic for temporary addresses
+  due to their ephemeral nature, and the speed with which they are created and destroyed,
+  which may create a notable burden on DNS infrastructure. Therefore, end-user sites
+  will typically choose to use static addresses for applications that rely on
+  reverse DNS.
 
 - It is not unknown for some sites to register IPv4-mapped IPv6
   addresses, e.g. `::ffff:198.51.100.99`, with AAAA records. While this
