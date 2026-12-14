@@ -1,0 +1,61 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one Pages deployment at a time; don't cancel in-progress so a
+# mid-deploy run isn't left in a broken state.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y \
+            pandoc \
+            texlive-latex-extra \
+            texlive-fonts-recommended \
+            lmodern \
+            python3-tk
+
+      - name: Build PDF and ePUB
+        run: python3 utilities/bakeBook.py "$GITHUB_WORKSPACE"
+
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp docs/index.html _site/
+          cp docs/nsrc-scalable-logo.svg _site/
+          cp pdf/baked.pdf  _site/book6.pdf
+          cp pdf/baked.epub _site/book6.epub
+          echo "ipv6textbook.com" > _site/CNAME
+          # Stamp build time (UTC) into the placeholder
+          sed -i "s|<!-- LAST_UPDATED -->|$(date -u '+%Y-%m-%d %H:%M UTC')|g" _site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
