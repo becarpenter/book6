@@ -3,35 +3,275 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>book6</title>
+  <title>book6 — Free, Open Source IPv6 Textbook</title>
+  <meta name="description" content="A free, open-source IPv6 textbook for networking professionals. Download the PDF or ePub edition.">
+
+  <!-- Open Sans — same font as ipv6textbook.com -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ------------------------------------------------------------------ */
+    /* Design tokens                                                        */
+    /* Layout: 10px fixed border frame · full-height dark hero · info body */
+    /* ------------------------------------------------------------------ */
+    :root {
+      --gold:  #d2b356;   /* Namari primary accent */
+      --hero1: #0d1b2a;
+      --hero2: #0a3160;
+      --bg:    #ffffff;
+      --fg:    #2a2a2a;
+      --muted: #666666;
+      --frame: #cccccc;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f1923; --fg: #dfe3e8; --muted: #8a9099; --frame: #2a3540;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0f1923; --fg: #dfe3e8; --muted: #8a9099; --frame: #2a3540;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Open Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ---- Fixed border frame (Namari signature) ---- */
+    .page-frame > div {
+      position: fixed;
+      background: var(--frame);
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .page-frame .top,
+    .page-frame .bot  { width: 100%; height: 10px; left: 0; }
+    .page-frame .side { height: 100%; width: 10px; top: 0; }
+    .page-frame .top  { top: 0; }
+    .page-frame .bot  { bottom: 0; }
+    .page-frame .lft  { left: 0; }
+    .page-frame .rgt  { right: 0; }
+
+    /* ---- Navigation ---- */
+    #nav {
+      position: fixed;
+      top: 10px; left: 10px; right: 10px;
+      z-index: 200;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      padding-left:  max(20px, env(safe-area-inset-left, 0px));
+      padding-right: max(20px, env(safe-area-inset-right, 0px));
+      transition: background 0.25s, box-shadow 0.25s;
+    }
+    #nav.solid {
+      background: var(--bg);
+      box-shadow: 0 2px 10px rgba(0,0,0,.12);
+    }
+    #nav .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+      text-decoration: none;
+      margin-right: auto;
+      transition: color 0.25s;
+    }
+    #nav.solid .brand { color: var(--fg); }
+    #nav a.lnk {
+      color: rgba(255,255,255,0.9);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-left: 24px;
+      transition: color 0.2s;
+    }
+    #nav.solid a.lnk { color: var(--fg); }
+    #nav a:hover,
+    #nav a:focus-visible { color: var(--gold) !important; outline: none; }
+
+    /* ---- Hero banner ---- */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(145deg, var(--hero1) 0%, var(--hero2) 60%, #122c54 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top:    120px;
+      padding-bottom: 100px;
+      padding-left:   max(60px, env(safe-area-inset-left, 0px));
+      padding-right:  max(60px, env(safe-area-inset-right, 0px));
+    }
+    .gold-bar {
+      width: 30px; height: 5px;
+      background: var(--gold);
+      margin-bottom: 28px;
+    }
+    #hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      text-wrap: balance;
+      margin: 0 0 20px;
+      max-width: 700px;
+    }
+    #hero p.sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.8;
+      max-width: 580px;
+      margin: 0 0 44px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 16px; }
+    .cta {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      border: 2px solid var(--gold);
+      padding: 13px 32px;
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .cta:hover,
+    .cta:focus-visible { background: var(--gold); color: var(--hero1); outline: none; }
+
+    /* ---- Info section ---- */
+    #info {
+      max-width: 780px;
+      margin: 0 auto;
+      padding-top:    72px;
+      padding-bottom: 72px;
+      padding-left:   max(16px, env(safe-area-inset-left, 0px));
+      padding-right:  max(16px, env(safe-area-inset-right, 0px));
+    }
+    #info p { line-height: 1.75; margin-bottom: 20px; }
+    #info a { color: var(--gold); text-decoration: none; }
+    #info a:hover { text-decoration: underline; }
+    .nsrc-logo { max-width: 220px; height: auto; display: block; margin: 8px 0 32px; }
+    .timestamp {
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--frame);
+      padding-top: 20px;
+      margin-top: 40px;
+    }
+
+    /* ---- Footer ---- */
+    footer {
+      background: var(--hero1);
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 18px max(16px, env(safe-area-inset-left, 0px));
+      margin: 0 10px 10px;
+    }
+
+    @media (max-width: 600px) {
+      #hero { padding: 110px 20px 70px; }
+      #info { padding-left: 20px; padding-right: 20px; }
+      .cta-row { flex-direction: column; }
+      .cta { text-align: center; }
+    }
+  </style>
 </head>
 <body>
-  <h1>book6 - A free and open source IPv6 textbook</h1>
-  <p>A collaborative IPv6 book. This project is a practical introduction to IPv6 for technical people, kept up to date by active practitioners. The book will remain available free of charge (and free of advertising) on-line.
-It is written and maintained by a group of volunteers. 
-Editors: Nick Buraglio and Brian E. Carpenter
-</p><p>
-The PDF edition has ISBN 0-979-8-89269-031-7. The EPUB edition has ISBN 979-8-89546-334-5.
-</p><p>
-© Copyright 2022 through 2026 by the editors and contributors.
-Released under the Creative Commons Attribution 4.0 license, known as CC BY 4.0.
-</p><p>
-Assistance with hosting generously provided by the <a href="https://nsrc.org/%22"> Network Startup Resource Center (NSRC)</a>.
-<br>
-<img src="nsrc-scalable-logo.svg" alt="NSRC logo" width="200" height="auto"> 
-</p>
 
-  <p><small>Last updated: <!-- LAST_UPDATED --></small></p>
+  <!-- Fixed border frame -->
+  <div class="page-frame" aria-hidden="true">
+    <div class="top"></div>
+    <div class="side rgt"></div>
+    <div class="top bot"></div>
+    <div class="side lft"></div>
+  </div>
 
-  <p>
-    <a href="book6.pdf" download>Download PDF</a> |
-    <a href="book6.epub" download>Download EPUB</a>
-  </p>
+  <!-- Navigation -->
+  <nav id="nav" aria-label="Main navigation">
+    <a href="#hero" class="brand">book6</a>
+    <a href="#hero" class="lnk">Home</a>
+    <a href="https://github.com/becarpenter/book6" class="lnk">Contribute</a>
+  </nav>
 
-  <!-- Embed PDF directly in the browser -->
-  <object data="book6.pdf" type="application/pdf" width="100%" height="800px">
-    <p>Your browser does not support embedded PDFs. <a href="book6.pdf">Open the PDF</a>.</p>
-  </object>
+  <!-- Hero -->
+  <section id="hero">
+    <div class="gold-bar" aria-hidden="true"></div>
+    <h1>A free and open source IPv6 textbook</h1>
+    <p class="sub">A collaborative IPv6 book. A practical introduction to IPv6 for technical people, kept up to date by active practitioners. Available free of charge, free of advertising, on-line.</p>
+    <div class="cta-row">
+      <a href="book6.pdf" class="cta">Read online (PDF)</a>
+      <a href="book6.epub" class="cta">Download ePub</a>
+    </div>
+  </section>
+
+  <!-- Book info -->
+  <section id="info">
+    <p>Written and maintained by a group of volunteers.<br>
+    <strong>Editors:</strong> Nick Buraglio and Brian E. Carpenter</p>
+
+    <p>The PDF edition has ISBN 979-8-89269-031-7.<br>
+    The EPUB edition has ISBN 979-8-89546-334-5.</p>
+
+    <p>&copy; Copyright 2022&ndash;2026 by the editors and contributors.<br>
+    Released under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 license (CC&nbsp;BY&nbsp;4.0)</a>.</p>
+
+    <p>Hosting generously provided by the
+    <a href="https://nsrc.org/">Network Startup Resource Center (NSRC)</a>.</p>
+
+    <!-- NSRC logo — inlined so it works without a separate file fetch -->
+    <svg class="nsrc-logo" viewBox="0 0 1050 600" xmlns="http://www.w3.org/2000/svg"
+         aria-label="Network Startup Resource Center logo" role="img">
+      <style>
+        .ns0{fill:#1AA04A}
+        .ns1{font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:62px}
+        .ns2{fill:#FFCB39}
+        .ns3{fill:#0059B0}
+        .ns4{font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:400px;letter-spacing:4}
+      </style>
+      <text x="17" y="421" class="ns0 ns1">Network Startup Resource Center</text>
+      <g>
+        <path class="ns2" d="M902.8,249.6c16.2-12.9,31.9-26.3,47.3-40c7.7-6.9,15.3-13.9,22.8-21c7.5-7.1,14.8-14.4,22.1-21.7c-7.7,6.9-15.4,13.7-23.2,20.4c-7.8,6.7-15.7,13.4-23.6,19.9c-15.9,13.1-32.2,25.7-48.8,37.9c-33.1,24.5-67.4,47.2-102.9,67.9c-29.4,17-59.4,32.8-90.2,47.1H730c24.2-12.2,47.9-25.3,71-39.5C836.4,299.2,870.4,275.3,902.8,249.6z"/>
+        <path class="ns2" d="M972.5,295.7c8.4-6.1,16.8-12.3,25.1-18.6c8.2-6.4,16.4-12.8,24.4-19.4c-8.4,6.1-16.9,12.1-25.4,18c-8.5,5.9-17.1,11.8-25.8,17.5c-17.3,11.5-34.9,22.5-52.8,33c-20.1,12-40.6,23.3-61.4,34h15.7c16.5-9.3,32.7-19.1,48.7-29.3C938.4,319.7,955.6,307.9,972.5,295.7z"/>
+      </g>
+      <g>
+        <path class="ns2" d="M451.9,440.9c-40.4,7.5-81.2,12.3-122.2,15.2c-41,2.7-82.2,3.2-123.3,1.1c-41.1-1.9-82.2-6.2-122.6-14.4c19.9,5.5,40.2,9.3,60.7,12.5c20.4,3.2,41,5.6,61.6,7.4c41.2,3.4,82.7,4.1,124.1,2.2c41.4-1.8,82.7-6.5,123.6-13.4c24.6-4.3,49.1-9.5,73.3-15.6h-49.4C469.1,437.6,460.5,439.3,451.9,440.9z"/>
+        <path class="ns2" d="M572.8,461.6c-40.4,8.6-81.4,14.8-122.6,18.7c-41.2,4.1-82.6,5.6-124,5.1c-41.4-0.6-82.8-3.4-123.9-8.6c-41.1-5.1-82.1-12.5-122.1-23.8c19.6,7,39.8,12.4,60,17.1c20.3,4.7,40.7,8.8,61.3,12.1c41.2,6.6,82.8,10.6,124.5,12c41.7,1.5,83.5,0.3,125.2-3.2c41.6-3.6,83-9.8,123.9-18.3c40.9-8.7,81.3-19.7,120.8-33.2c3.5-1.2,7-2.4,10.5-3.7h-34.2C639.4,446,606.3,454.6,572.8,461.6z"/>
+        <path class="ns2" d="M806,474.5c-38.9,13-78.3,24.3-118.3,33.1c-40,8.9-80.4,15.6-121.1,19.8c-40.7,4.4-81.6,6.3-122.6,5.8c-40.9-0.4-81.8-3.5-122.4-8.7C281,519,240.6,511.3,201,500.9c-39.7-10.3-78.9-23.1-116.4-40.1c18.1,9.8,37.1,17.9,56.3,25.3c19.2,7.4,38.8,14.1,58.5,20.1c39.6,11.8,80,20.8,120.9,27c40.9,6.3,82.2,9.7,123.5,10.7c41.4,0.9,82.8-1,123.9-5.2c41.1-4.4,82-11.3,122.3-20.6c40.2-9.5,80-21.1,118.8-35.2c37.9-13.6,74.9-29.4,111-47.1H906C873.2,450.1,839.8,463.1,806,474.5z"/>
+      </g>
+      <path class="ns2" d="M1030.5,373.9c-9,5-18,9.9-27.1,14.7c-5.9,3.2-11.9,6.3-17.9,9.4h5.2c4.5-2.6,9.1-5.2,13.6-7.9C1013,384.8,1021.8,379.4,1030.5,373.9z"/>
+      <text x="19.8" y="341.3" class="ns3 ns4">NSRC</text>
+    </svg>
+
+    <p class="timestamp">Last updated: <!-- LAST_UPDATED --></p>
+  </section>
+
+  <footer>
+    &copy; 2022&ndash;2026 book6 editors and contributors &mdash; CC BY 4.0
+  </footer>
+
+  <script>
+    var nav  = document.getElementById('nav');
+    var hero = document.getElementById('hero');
+    function syncNav() {
+      nav.classList.toggle('solid', window.scrollY > hero.offsetHeight * 0.65);
+    }
+    window.addEventListener('scroll', syncNav, { passive: true });
+    syncNav();
+  </script>
 
 </body>
 </html>

@@ -39,7 +39,6 @@ jobs:
         run: |
           mkdir _site
           cp docs/index.html _site/
-          cp docs/nsrc-scalable-logo.svg _site/
           cp pdf/baked.pdf  _site/book6.pdf
           cp pdf/baked.epub _site/book6.epub
           echo "ipv6textbook.com" > _site/CNAME
