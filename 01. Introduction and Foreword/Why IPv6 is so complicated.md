@@ -302,6 +302,9 @@ and some [archived diagrams](https://web.archive.org/web/20000412004245/http://w
 \[[draft-chang-ipplusplus](https://datatracker.ietf.org/doc/draft-chang-ipplusplus/)\]
 (2026)
 
+\[[draft-shkittin-ipvx-architecture](https://datatracker.ietf.org/doc/draft-shkittin-ipvx-architecture/)\]
+(2026 - the first of a suite of manifestly AI-generated drafts about IPvX, timed as the perfect <b>X</b>mas present)
+
 Here's an
 [interesting blog](https://www.ip.network/blog/what-is-ipv8-protocol).
 
