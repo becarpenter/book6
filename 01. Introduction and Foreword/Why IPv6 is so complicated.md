@@ -21,8 +21,8 @@ There are at least three possible answers:
 We will discuss each of these points in turn. To set the context, note
 that the decision to develop IPv6 rather than one of the other possible
 options was announced at the July 1994 IETF meeting in Toronto, Canada.
-This followed a long process that formally started at an IAB workshop in
-1991 \[[RFC1287](https://www.rfc-editor.org/info/rfc1287)\] and led to
+This followed a long process that formally started at an IAB/IESG retreat
+in 1991 \[[RFC1287](https://www.rfc-editor.org/info/rfc1287)\] and led to
 an IESG report on future routing and addressing in late 1992
 \[[RFC1380](https://www.rfc-editor.org/info/rfc1380)\]. Concerns about
 routing led to classless addressing and BGP4 routing; concerns about
